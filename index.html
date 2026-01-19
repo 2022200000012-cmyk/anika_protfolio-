@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadia Akter Anika | CSE Portfolio | Southeast University</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        /* ====== CSS VARIABLES WITH THEME SUPPORT ====== */
+        :root {
+            /* Light Mode (Default) */
+            --primary-bg: #ffffff;
+            --secondary-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --primary-text: #1e293b;
+            --secondary-text: #475569;
+            --accent-color: #4a6fa5;
+            --secondary-accent: #112240;
+            --border-color: #e2e8f0;
+            --shadow-color: rgba(0, 0, 0, 0.05);
+            --shadow-color-lg: rgba(0, 0, 0, 0.08);
+            --assistant-bg: #f1f5f9;
+            --assistant-text: #334155;
+            --input-bg: #ffffff;
+            --success-color: #16a34a;
+            --error-color: #dc2626;
+            --info-color: #2563eb;
+        }
+
+        /* Dark Mode */
+        [data-theme="dark"] {
+            --primary-bg: #0a192f;
+            --secondary-bg: #0f2744;
+            --card-bg: #112240;
+            --primary-text: #f8fafc;
+            --secondary-text: #cbd5e1;
+            --accent-color: #64a8ff;
+            --secondary-accent: #4a6fa5;
+            --border-color: #1e3a5f;
+            --shadow-color: rgba(0, 0, 0, 0.15);
+            --shadow-color-lg: rgba(0, 0, 0, 0.25);
+            --assistant-bg: #1e293b;
+            --assistant-text: #e2e8f0;
+            --input-bg: #0f2744;
+            --success-color: #22c55e;
+            --error-color: #ef4444;
+            --info-color: #3b82f6;
+        }
+
+        /* ====== BASE STYLES & RESET ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            font-weight: 400;
+            line-height: 1.7;
+            color: var(--primary-text);
+            background-color: var(--primary-bg);
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: var(--primary-text);
+            line-height: 1.3;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ====== THEME TOGGLE ====== */
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            border-radius: 15px;
+            background: var(--secondary-bg);
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5px;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+
+        .theme-toggle i {
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle .fa-sun {
+            color: #fbbf24;
+        }
+
+        .theme-toggle .fa-moon {
+            color: #94a3b8;
+        }
+
+        .theme-slider {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            top: 2px;
+            left: 4px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] .theme-slider {
+            transform: translateX(30px);
+        }
+
+        /* ====== HEADER & NAVIGATION ====== */
+        .main-header {
+            background-color: var(--primary-bg);
+            box-shadow: 0 4px 6px var(--shadow-color);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-scrolled {
+            box-shadow: 0 10px 25px var(--shadow-color);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-accent) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-bg);
+            font-size: 1.3rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.4rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: var(--secondary-text);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--secondary-text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--accent-color);
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-text);
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        /* ====== HERO SECTION ====== */
+        .hero-section {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(135deg, var(--secondary-bg) 0%, var(--primary-bg) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            padding-right: 1rem;
+        }
+
+        .hero-text .academic-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--primary-text);
+        }
+
+        .hero-text .academic-title span {
+            color: var(--accent-color);
+            position: relative;
+        }
+
+        .hero-text .academic-title span::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(135deg, var(--accent-color) 0%, transparent 100%);
+            opacity: 0.15;
+            bottom: 5px;
+            left: 0;
+            z-index: -1;
+        }
+
+        .hero-text .intro-text {
+            font-size: 1.1rem;
+            color: var(--secondary-text);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-profile {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 15px 40px var(--shadow-color-lg);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .hero-profile:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px var(--shadow-color-lg);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Profile Image Styles - Perfect Circular Frame */
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            border: 8px solid var(--card-bg);
+            box-shadow: 0 10px 25px var(--shadow-color);
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--border-color) 0%, var(--secondary-bg) 100%);
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.3s ease;
+            display: block;
+        }
+
+        .profile-photo .fallback-icon {
+            width: 100%;
+            height: 100%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-size: 4rem;
+        }
+
+        .profile-photo:hover img {
+            transform: scale(1.05);
+        }
+
+        .profile-name {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .student-id {
+            color: var(--secondary-text);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-accent) 100%);
+            color: var(--primary-bg);
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(74, 111, 165, 0.2);
+        }
+
+        .contact-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 111, 165, 0.3);
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: var(--secondary-bg);
+            color: var(--secondary-text);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            margin-top: 1rem;
+        }
+
+        /* ====== SECTIONS COMMON STYLES ====== */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-accent) 100%);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--secondary-text);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ====== GOALS SECTION ====== */
+        .goals-section {
+            background-color: var(--secondary-bg);
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .goal-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--accent-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .goal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px var(--shadow-color-lg);
+        }
+
+        .goal-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(74, 111, 165, 0.1) 0%, rgba(10, 25, 47, 0.1) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            color: var(--accent-color);
+            font-size: 1.8rem;
+        }
+
+        [data-theme="dark"] .goal-icon {
+            background: linear-gradient(135deg, rgba(100, 168, 255, 0.15) 0%, rgba(15, 39, 68, 0.2) 100%);
+        }
+
+        .goal-title {
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            color: var(--primary-text);
+        }
+
+        .goal-description {
+            color: var(--secondary-text);
+            line-height: 1.8;
+        }
+
+        /* ====== EDUCATION SECTION ====== */
+        .education-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .education-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .education-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--border-color) 0%, var(--border-color) 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 2.5rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: -1rem;
+            top: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-accent) 100%);
+            border: 4px solid var(--primary-bg);
+            box-shadow: 0 0 0 4px var(--border-color);
+        }
+
+        .education-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .education-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 15px 35px var(--shadow-color-lg);
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .education-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-institution {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .gpa-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(74, 111, 165, 0.1) 0%, rgba(74, 111, 165, 0.05) 100%);
+            color: var(--accent-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+        }
+
+        [data-theme="dark"] .gpa-badge {
+            background: linear-gradient(135deg, rgba(100, 168, 255, 0.15) 0%, rgba(100, 168, 255, 0.05) 100%);
+        }
+
+        /* ====== SKILLS SECTION ====== */
+        .skills-section {
+            background-color: var(--secondary-bg);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px var(--shadow-color-lg);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(74, 111, 165, 0.1) 0%, rgba(10, 25, 47, 0.1) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-size: 1.6rem;
+        }
+
+        [data-theme="dark"] .skill-icon {
+            background: linear-gradient(135deg, rgba(100, 168, 255, 0.15) 0%, rgba(15, 39, 68, 0.2) 100%);
+        }
+
+        .skill-title {
+            font-size: 1.3rem;
+            margin-bottom: 0;
+        }
+
+        .progress-container {
+            margin-top: 1.5rem;
+        }
+
+        .progress-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.7rem;
+            font-weight: 500;
+            color: var(--primary-text);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-accent) 100%);
+            border-radius: 5px;
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ====== PROJECTS SECTION ====== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px var(--shadow-color-lg);
+        }
+
+        .project-header {
+            height: 180px;
+            background: linear-gradient(135deg, var(--border-color) 0%, var(--secondary-bg) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-header::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(74, 111, 165, 0.1) 0%, rgba(10, 25, 47, 0.05) 100%);
+        }
+
+        [data-theme="dark"] .project-header::after {
+            background: linear-gradient(135deg, rgba(100, 168, 255, 0.1) 0%, rgba(15, 39, 68, 0.1) 100%);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-text);
+        }
+
+        .project-description {
+            color: var(--secondary-text);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .tech-tag {
+            background: linear-gradient(135deg, rgba(74, 111, 165, 0.1) 0%, rgba(74, 111, 165, 0.05) 100%);
+            color: var(--accent-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+        }
+
+        [data-theme="dark"] .tech-tag {
+            background: linear-gradient(135deg, rgba(100, 168, 255, 0.15) 0%, rgba(100, 168, 255, 0.05) 100%);
+        }
+
+        /* Status badge for in-progress projects */
+        .status-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 5px rgba(245, 158, 11, 0.2);
+        }
+
+        /* ====== CONTACT SECTION ====== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .contact-info {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-text);
+        }
+
+        .contact-details {
+            margin-top: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(74, 111, 165, 0.1) 0%, rgba(10, 25, 47, 0.1) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        [data-theme="dark"] .contact-icon {
+            background: linear-gradient(135deg, rgba(100, 168, 255, 0.15) 0%, rgba(15, 39, 68, 0.2) 100%);
+        }
+
+        .contact-text h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-text p, .contact-text a {
+            color: var(--secondary-text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-text a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Portfolio Assistant Styles */
+        .assistant-container {
+            background: var(--assistant-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .assistant-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .assistant-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-accent) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .assistant-title {
+            font-weight: 600;
+            color: var(--primary-text);
+            font-size: 1rem;
+        }
+
+        .assistant-message {
+            color: var(--assistant-text);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+        }
+
+        .assistant-response {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid var(--accent-color);
+            animation: fadeIn 0.5s ease;
+            display: none;
+        }
+
+        .assistant-input-container {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .assistant-input {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 0.95rem;
+            background: var(--input-bg);
+            color: var(--primary-text);
+            transition: all 0.3s ease;
+        }
+
+        .assistant-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.1);
+        }
+
+        .assistant-btn {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-accent) 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .assistant-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 111, 165, 0.3);
+        }
+
+        .assistant-quick-questions {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .quick-question-btn {
+            background: var(--primary-bg);
+            border: 1px solid var(--border-color);
+            color: var(--secondary-text);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quick-question-btn:hover {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Form Status Messages */
+        .form-status {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            display: none;
+        }
+
+        .form-status.success {
+            background-color: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.3);
+            color: var(--success-color);
+        }
+
+        .form-status.error {
+            background-color: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: var(--error-color);
+        }
+
+        .form-status.info {
+            background-color: rgba(59, 130, 246, 0.1);
+            border-color: rgba(59, 130, 246, 0.3);
+            color: var(--info-color);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .contact-form-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: 500;
+            color: var(--primary-text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: var(--input-bg);
+            color: var(--primary-text);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background-color: var(--card-bg);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-accent) 100%);
+            color: var(--primary-bg);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 111, 165, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .form-note {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--secondary-text);
+            opacity: 0.8;
+        }
+
+        /* ====== FOOTER ====== */
+        .main-footer {
+            background: linear-gradient(135deg, var(--secondary-accent) 0%, var(--secondary-accent) 100%);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-column h3 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--accent-color);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* ====== RESPONSIVE DESIGN - MOBILE FIRST ====== */
+        
+        /* Small devices (mobile phones, ≤576px) */
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .nav-container {
+                padding: 1rem 0;
+            }
+            
+            .nav-actions {
+                gap: 1rem;
+            }
+            
+            .theme-toggle {
+                width: 50px;
+                height: 26px;
+            }
+            
+            .theme-slider {
+                width: 18px;
+                height: 18px;
+            }
+            
+            [data-theme="dark"] .theme-slider {
+                transform: translateX(24px);
+            }
+            
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--card-bg);
+                flex-direction: column;
+                padding: 1.5rem;
+                box-shadow: 0 10px 25px var(--shadow-color);
+                gap: 1.2rem;
+                border-top: 1px solid var(--border-color);
+            }
+            
+            .main-nav.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-section {
+                padding: 7rem 0 3rem;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            
+            .hero-text {
+                padding-right: 0;
+                text-align: center;
+            }
+            
+            .hero-text .academic-title {
+                font-size: 2rem;
+            }
+            
+            .profile-photo {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .goals-grid,
+            .skills-grid,
+            .projects-grid,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .goal-card,
+            .education-card,
+            .skill-category,
+            .project-card,
+            .contact-info,
+            .contact-form-container {
+                padding: 1.5rem;
+            }
+            
+            .education-timeline {
+                padding-left: 1.5rem;
+            }
+            
+            .timeline-item {
+                padding-left: 2rem;
+            }
+            
+            .timeline-marker {
+                left: -0.75rem;
+                width: 24px;
+                height: 24px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .assistant-input-container {
+                flex-direction: column;
+            }
+            
+            .assistant-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .assistant-quick-questions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .quick-question-btn {
+                width: 100%;
+                max-width: 200px;
+                text-align: center;
+            }
+        }
+        
+        /* Medium devices (tablets, 577px to 768px) */
+        @media (min-width: 577px) and (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .hero-text {
+                padding-right: 0;
+                text-align: center;
+            }
+            
+            .hero-profile {
+                max-width: 450px;
+                margin: 0 auto;
+            }
+            
+            .goals-grid,
+            .skills-grid,
+            .projects-grid,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        /* Large devices (laptops, 769px to 992px) */
+        @media (min-width: 769px) and (max-width: 992px) {
+            .hero-content {
+                gap: 3rem;
+            }
+            
+            .goals-grid,
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-nav {
+                gap: 1.5rem;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+        
+        /* Extra large devices (desktops, ≥993px) */
+        @media (min-width: 993px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .hero-text .academic-title {
+                font-size: 3rem;
+            }
+            
+            .section {
+                padding: 5rem 0;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        /* Super large screens (≥1200px) */
+        @media (min-width: 1200px) {
+            .hero-text .academic-title {
+                font-size: 3.2rem;
+            }
+            
+            .goals-grid,
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* Touch-friendly adjustments */
+        @media (hover: none) and (pointer: coarse) {
+            .quick-question-btn, .assistant-btn, .submit-btn {
+                min-height: 44px;
+            }
+            .form-control, .assistant-input {
+                font-size: 16px;
+                padding: 1rem;
+            }
+            .nav-link {
+                padding: 0.8rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="main-header" id="mainHeader">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Sadia Akter Anika</h1>
+                        <p>CSE Student | Southeast University</p>
+                    </div>
+                </div>
+                
+                <div class="nav-actions">
+                    <!-- Theme Toggle -->
+                    <div class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon"></i>
+                        <div class="theme-slider"></div>
+                    </div>
+                    
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <nav class="main-nav" id="mainNav">
+                    <a href="#hero" class="nav-link active">Home</a>
+                    <a href="#goals" class="nav-link">Career Goals</a>
+                    <a href="#education" class="nav-link">Education</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="academic-title">Computer Science & Engineering <span>Portfolio</span></h1>
+                    <p class="intro-text">
+                        Dedicated CSE student with strong academic foundation in software development and web technologies. 
+                        Currently pursuing a Bachelor's degree at Southeast University with focus on creating impactful 
+                        technological solutions and contributing to Bangladesh's digital transformation.
+                    </p>
+                    <div class="location-badge">
+                        <i class="fas fa-map-marker-alt"></i> 
+                        <span>Gulshan Niketon Bazar, Dhaka, Bangladesh</span>
+                    </div>
+                </div>
+                
+                <div class="hero-profile">
+                    <div class="profile-header">
+                        <div class="profile-photo">
+                            <!-- Profile Image with Fallback -->
+                            <img src="anika.jpg" alt="Sadia Akter Anika" id="profileImage">
+                            <div class="fallback-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                        </div>
+                        <h2 class="profile-name">Sadia Akter Anika</h2>
+                        <p class="student-id">Student ID: 2022200000012</p>
+                        <a href="mailto:2022200000012@seu.edu.bd" class="contact-badge">
+                            <i class="fas fa-envelope"></i> 2022200000012@seu.edu.bd
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Goals Section -->
+    <section id="goals" class="section goals-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Career Goals & Vision</h2>
+                <p class="section-subtitle">Strategic roadmap for professional development and national contribution</p>
+            </div>
+            
+            <div class="goals-grid">
+                <div class="goal-card">
+                    <div class="goal-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="goal-title">Short-Term Goal</h3>
+                    <p class="goal-description">
+                        To become a skilled software developer with strong foundations in programming and web technologies. 
+                        Master core computer science concepts including algorithms, data structures, and software engineering principles.
+                    </p>
+                </div>
+                
+                <div class="goal-card">
+                    <div class="goal-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="goal-title">Mid-Term Goal</h3>
+                    <p class="goal-description">
+                        To work in the software/IT industry, contribute to real-world projects, and improve problem-solving skills. 
+                        Gain practical experience in software development lifecycle and project management methodologies.
+                    </p>
+                </div>
+                
+                <div class="goal-card">
+                    <div class="goal-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <h3 class="goal-title">Long-Term Goal (For Bangladesh)</h3>
+                    <p class="goal-description">
+                        To contribute to Bangladesh's digital transformation by developing secure, efficient software solutions. 
+                        Support local tech innovation, digital education, and employment growth through technology advancement.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Academic Journey</h2>
+                <p class="section-subtitle">Consistent academic excellence across educational milestones</p>
+            </div>
+            
+            <div class="education-container">
+                <div class="education-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="education-card">
+                            <div class="education-header">
+                                <div>
+                                    <h3 class="education-title">Bachelor of Science in Computer Science & Engineering</h3>
+                                    <p class="education-institution">Southeast University</p>
+                                    <p>2022 - Present | Dhaka, Bangladesh</p>
+                                </div>
+                                <span class="gpa-badge">In Progress</span>
+                            </div>
+                            <p>Currently pursuing undergraduate degree with focus on software development, algorithms, database systems, and web technologies.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="education-card">
+                            <div class="education-header">
+                                <div>
+                                    <h3 class="education-title">Higher Secondary Certificate (HSC)</h3>
+                                    <p class="education-institution">Ispahani Girls School & College</p>
+                                    <p>2019 - 2021 | Science Group</p>
+                                </div>
+                                <span class="gpa-badge">GPA: 4.42/5.00</span>
+                            </div>
+                            <p>Completed Higher Secondary education with excellent academic performance, focusing on science and mathematics fundamentals.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="education-card">
+                            <div class="education-header">
+                                <div>
+                                    <h3 class="education-title">Secondary School Certificate (SSC)</h3>
+                                    <p class="education-institution">Banani Bidyaniketan School and College</p>
+                                    <p>2017 - 2019 | Science Group</p>
+                                </div>
+                                <span class="gpa-badge">GPA: 4.50/5.00</span>
+                            </div>
+                            <p>Achieved outstanding academic results with strong foundation in science, mathematics, and computer studies.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Technical Competencies</h2>
+                <p class="section-subtitle">Programming languages and development skills with demonstrated proficiency</p>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-header">
+                        <div class="skill-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="skill-title">Programming Languages</h3>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>C Programming</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-width="85"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>C++</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-width="80"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <div class="skill-header">
+                        <div class="skill-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="skill-title">Web Technologies</h3>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>HTML5</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-width="85"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>CSS3</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-width="80"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>PHP</span>
+                                <span>70%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-width="70"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <div class="skill-header">
+                        <div class="skill-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="skill-title">Technical Foundations</h3>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Algorithms & Logic Building</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-width="75"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Web Development Fundamentals</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-width="80"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Academic Projects</h2>
+                <p class="section-subtitle">Practical implementation of technical skills through development projects</p>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Student Management System</h3>
+                        <p class="project-description">
+                            Comprehensive database system for managing student records, grades, attendance, and academic information 
+                            using database management principles and web technologies.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">PHP</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">HTML/CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">E-Commerce Web Application</h3>
+                        <p class="project-description">
+                            Functional e-commerce platform with product catalog, user registration, shopping cart, 
+                            and payment integration built with modern web development technologies.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">PHP</span>
+                            <span class="tech-tag">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- NEW PROJECT: Traditional Heritage of Bangladesh -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="project-content">
+                        <div class="status-badge">In Progress - Research Project</div>
+                        <h3 class="project-title">Traditional Heritage of Bangladesh: Jamdani Saree</h3>
+                        <p class="project-description">
+                            Jamdani, a centuries-old hand-woven muslin fabric, stands as one of Bangladesh's most treasured 
+                            intangible cultural heritage items, recognized by UNESCO in 2013. This research explores the historical 
+                            evolution of Jamdani weaving from its Mughal-era origins to its present-day significance.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Cultural Research</span>
+                            <span class="tech-tag">Textile Tradition</span>
+                            <span class="tech-tag">Intangible Heritage</span>
+                            <span class="tech-tag">Preservation Strategies</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Contact Information</h2>
+                <p class="section-subtitle">Connect for academic collaboration, project discussions, or professional opportunities</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 class="contact-title">Get In Touch</h3>
+                    <p>Feel free to reach out for any academic or professional inquiries. I'm open to discussing potential collaborations, projects, or opportunities.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email Address</h4>
+                                <p><a href="mailto:2022200000012@seu.edu.bd">2022200000012@seu.edu.bd</a></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Location</h4>
+                                <p>Gulshan Niketon Bazar, Dhaka, Bangladesh</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Academic Institution</h4>
+                                <p>Southeast University, Department of CSE</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-container">
+                    <h3 class="contact-title">Send a Message</h3>
+                    
+                    <!-- Portfolio Assistant -->
+                    <div class="assistant-container">
+                        <div class="assistant-header">
+                            <div class="assistant-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="assistant-title">Portfolio Assistant</div>
+                        </div>
+                        <div class="assistant-message">
+                            Hello! I'm Anika's portfolio assistant. Ask me questions about education, skills, projects, or contact information.
+                        </div>
+                        
+                        <div class="assistant-response" id="assistantResponse"></div>
+                        
+                        <div class="assistant-input-container">
+                            <input type="text" class="assistant-input" id="assistantInput" placeholder="Type your question here...">
+                            <button class="assistant-btn" id="askAssistant">
+                                <i class="fas fa-paper-plane"></i> Ask
+                            </button>
+                        </div>
+                        
+                        <div class="assistant-quick-questions">
+                            <button class="quick-question-btn" data-question="Hi">Greetings</button>
+                            <button class="quick-question-btn" data-question="Tell me about your education">Education</button>
+                            <button class="quick-question-btn" data-question="What are your skills">Skills</button>
+                            <button class="quick-question-btn" data-question="Tell me about your projects">Projects</button>
+                            <button class="quick-question-btn" data-question="How can I contact you">Contact</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Status Message Container -->
+                    <div id="formStatus" class="form-status"></div>
+                    
+                    <!-- Contact Form -->
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Full Name *</label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email address" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message *</label>
+                            <textarea id="message" name="message" class="form-control" placeholder="Type your message here..." rows="6" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <span id="btnText">Send Message</span>
+                            <div id="btnSpinner" class="spinner" style="display: none;"></div>
+                        </button>
+                        
+                        <p class="form-note">Messages are delivered to: 2022200000012@seu.edu.bd</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Academic Portfolio</h3>
+                    <ul class="footer-links">
+                        <li><a href="#hero"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#goals"><i class="fas fa-chevron-right"></i> Career Goals</a></li>
+                        <li><a href="#education"><i class="fas fa-chevron-right"></i> Education</a></li>
+                        <li><a href="#skills"><i class="fas fa-chevron-right"></i> Technical Skills</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Details</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:2022200000012@seu.edu.bd"><i class="fas fa-envelope"></i> 2022200000012@seu.edu.bd</a></li>
+                        <li><a href="#"><i class="fas fa-id-card"></i> ID: 2022200000012</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Gulshan Niketon Bazar, Dhaka</a></li>
+                        <li><a href="#"><i class="fas fa-university"></i> Southeast University</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Academic Profile</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-graduation-cap"></i> BSc in CSE (In Progress)</a></li>
+                        <li><a href="#"><i class="fas fa-star"></i> HSC: GPA 4.42/5.00</a></li>
+                        <li><a href="#"><i class="fas fa-star"></i> SSC: GPA 4.50/5.00</a></li>
+                        <li><a href="#"><i class="fas fa-laptop-code"></i> Software Development Focus</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Sadia Akter Anika. Computer Science & Engineering Portfolio for University Assessment.</p>
+                <p>Southeast University | Department of Computer Science & Engineering</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ====== EMAILJS CONFIGURATION ======
+        // YOU NEED TO SET THESE VALUES AFTER CREATING YOUR EMAILJS ACCOUNT
+        const EMAILJS_CONFIG = {
+            SERVICE_ID: 'service_3d8ppev',      // Replace with your EmailJS Service ID
+            TEMPLATE_ID: 'template_zw4v9yv',    // Replace with your EmailJS Template ID
+            USER_ID: 'S3Yy0OdI51qKgs1t-',         // Replace with your EmailJS Public Key
+            RECIPIENT_EMAIL: '2022200000012@seu.edu.bd'
+        };
+
+        // ====== THEME TOGGLE SYSTEM ======
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Get preferred theme from localStorage or system preference
+        const getPreferredTheme = () => {
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            if (savedTheme) return savedTheme;
+            
+            // Check system preference
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        };
+        
+        // Set initial theme
+        const currentTheme = getPreferredTheme();
+        body.setAttribute('data-theme', currentTheme);
+        localStorage.setItem('portfolio-theme', currentTheme);
+        
+        // Update toggle position based on theme
+        const updateTogglePosition = () => {
+            const slider = document.querySelector('.theme-slider');
+            if (body.getAttribute('data-theme') === 'dark') {
+                slider.style.transform = 'translateX(30px)';
+            } else {
+                slider.style.transform = 'translateX(4px)';
+            }
+        };
+        
+        // Theme toggle click handler
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            // Update theme
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('portfolio-theme', newTheme);
+            
+            // Update toggle position
+            updateTogglePosition();
+            
+            // Add animation effect
+            themeToggle.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                themeToggle.style.transform = 'scale(1)';
+            }, 150);
+        });
+        
+        // Initialize toggle position
+        updateTogglePosition();
+        
+        // ====== PROFILE IMAGE FALLBACK HANDLER ======
+        const profileImage = document.getElementById('profileImage');
+        const fallbackIcon = document.querySelector('.fallback-icon');
+        
+        // Check if image loads successfully
+        profileImage.addEventListener('error', function() {
+            this.style.display = 'none';
+            fallbackIcon.style.display = 'flex';
+        });
+        
+        // Check on page load as well
+        if (!profileImage.complete || profileImage.naturalHeight === 0) {
+            profileImage.style.display = 'none';
+            fallbackIcon.style.display = 'flex';
+        }
+        
+        // ====== PORTFOLIO ASSISTANT SYSTEM ======
+        class PortfolioAssistant {
+            constructor() {
+                this.responses = {
+                    // Greetings responses
+                    greetings: {
+                        keywords: ['hi', 'hello', 'hey', 'greetings', 'how are you', 'good morning', 'good afternoon', 'good evening'],
+                        response: "Hello! I'm Anika's portfolio assistant. She is doing well and actively focused on her academic and technical development. How can I help you today?"
+                    },
+                    
+                    // Education responses
+                    education: {
+                        keywords: ['education', 'university', 'cse', 'study', 'academic', 'degree', 'bsc', 'southeast', 'seu', 'college', 'student'],
+                        response: "Anika is currently pursuing a Bachelor of Science in Computer Science & Engineering at Southeast University (2022-Present). She previously completed HSC with GPA 4.42/5.00 and SSC with GPA 4.50/5.00, both in Science Group."
+                    },
+                    
+                    // Skills responses
+                    skills: {
+                        keywords: ['skill', 'programming', 'coding', 'technical', 'language', 'code', 'develop', 'web', 'html', 'css', 'php', 'c++', 'c programming', 'algorithm', 'competency'],
+                        response: "Anika has experience in C programming (85%), C++ (80%), HTML5 (85%), CSS3 (80%), PHP (70%), and strong foundations in algorithms, logic building, and web development fundamentals."
+                    },
+                    
+                    // Projects responses
+                    projects: {
+                        keywords: ['project', 'research', 'jamdani', 'saree', 'heritage', 'traditional', 'academic project', 'work', 'student management', 'e-commerce', 'system'],
+                        response: "Anika has worked on several academic projects including a Student Management System and E-Commerce Web Application. She is currently working on an academic research project titled 'Traditional Heritage of Bangladesh: Jamdani Saree' which explores this UNESCO-recognized intangible cultural heritage."
+                    },
+                    
+                    // Contact responses
+                    contact: {
+                        keywords: ['email', 'contact', 'reach', 'connect', 'address', 'location', 'phone', 'number', 'get in touch', 'message'],
+                        response: "You can contact Anika through the academic email provided in this portfolio: 2022200000012@seu.edu.bd. She is based in Gulshan Niketon Bazar, Dhaka, and studies at Southeast University's CSE department."
+                    },
+                    
+                    // Default fallback response
+                    default: {
+                        response: "Thank you for your message. Anika will review it and respond soon. You can ask me about her education, skills, projects, or contact information."
+                    }
+                };
+                
+                this.init();
+            }
+            
+            init() {
+                // Setup event listeners for assistant
+                document.getElementById('askAssistant').addEventListener('click', () => this.handleQuestion());
+                
+                // Enter key support
+                document.getElementById('assistantInput').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.handleQuestion();
+                });
+                
+                // Quick question buttons
+                document.querySelectorAll('.quick-question-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const question = e.target.getAttribute('data-question');
+                        document.getElementById('assistantInput').value = question;
+                        this.handleQuestion();
+                    });
+                });
+            }
+            
+            handleQuestion() {
+                const input = document.getElementById('assistantInput');
+                const question = input.value.trim();
+                
+                if (question) {
+                    this.processQuestion(question);
+                    input.value = ''; // Clear input
+                }
+            }
+            
+            processQuestion(question) {
+                const lowercaseQuestion = question.toLowerCase();
+                let response = '';
+                let foundMatch = false;
+                
+                // Check for matching keywords in each category
+                for (const [category, data] of Object.entries(this.responses)) {
+                    if (category === 'default') continue;
+                    
+                    if (data.keywords.some(keyword => lowercaseQuestion.includes(keyword))) {
+                        response = data.response;
+                        foundMatch = true;
+                        break;
+                    }
+                }
+                
+                // Use default if no match found
+                if (!foundMatch) {
+                    response = this.responses.default.response;
+                }
+                
+                this.displayResponse(response);
+            }
+            
+            displayResponse(response) {
+                const responseDiv = document.getElementById('assistantResponse');
+                
+                // Set response text
+                responseDiv.textContent = response;
+                responseDiv.style.display = 'block';
+                
+                // Scroll to response
+                responseDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                
+                // Hide response after 8 seconds
+                setTimeout(() => {
+                    responseDiv.style.display = 'none';
+                }, 8000);
+            }
+        }
+        
+        // ====== EMAILJS FORM HANDLER ======
+        class EmailJSFormHandler {
+            constructor() {
+                this.form = document.getElementById('contactForm');
+                this.formStatus = document.getElementById('formStatus');
+                this.submitBtn = document.getElementById('submitBtn');
+                this.btnText = document.getElementById('btnText');
+                this.btnSpinner = document.getElementById('btnSpinner');
+                
+                // Initialize EmailJS
+                this.initializeEmailJS();
+                this.init();
+            }
+            
+            initializeEmailJS() {
+                // Check if EmailJS credentials are set
+                if (EMAILJS_CONFIG.USER_ID === 'YOUR_PUBLIC_KEY_HERE') {
+                    console.warn('EmailJS not configured. Please set your EmailJS credentials.');
+                    return false;
+                }
+                
+                try {
+                    // Initialize EmailJS with your Public Key
+                    emailjs.init(EMAILJS_CONFIG.USER_ID);
+                    console.log('EmailJS initialized successfully');
+                    return true;
+                } catch (error) {
+                    console.error('Failed to initialize EmailJS:', error);
+                    return false;
+                }
+            }
+            
+            init() {
+                if (this.form) {
+                    this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+                }
+            }
+            
+            async handleSubmit(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = {
+                    name: document.getElementById('name').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    message: document.getElementById('message').value.trim(),
+                    to_email: EMAILJS_CONFIG.RECIPIENT_EMAIL,
+                    date: new Date().toLocaleString(),
+                    page_url: window.location.href
+                };
+                
+                // Client-side validation
+                const validationErrors = this.validateFormClientSide(formData);
+                
+                if (validationErrors.length > 0) {
+                    this.showFormStatus('error', validationErrors.join('<br>'));
+                    return;
+                }
+                
+                // Show loading state
+                this.submitBtn.disabled = true;
+                this.btnText.textContent = 'Sending...';
+                this.btnSpinner.style.display = 'inline-block';
+                this.formStatus.style.display = 'none';
+                
+                try {
+                    // Send email using EmailJS
+                    const response = await emailjs.send(
+                        EMAILJS_CONFIG.SERVICE_ID,
+                        EMAILJS_CONFIG.TEMPLATE_ID,
+                        formData
+                    );
+                    
+                    if (response.status === 200) {
+                        // Success - show message and reset form
+                        this.showFormStatus('success', 
+                            `Thank you, ${formData.name}! Your message has been sent successfully to ${EMAILJS_CONFIG.RECIPIENT_EMAIL}. I will respond as soon as possible.`
+                        );
+                        this.form.reset();
+                        
+                        // Hide success message after 8 seconds
+                        setTimeout(() => {
+                            this.formStatus.style.display = 'none';
+                        }, 8000);
+                    } else {
+                        // Error from EmailJS
+                        this.showFormStatus('error', 
+                            'Sorry, there was an error sending your message. Please try again later or email directly to ' + EMAILJS_CONFIG.RECIPIENT_EMAIL
+                        );
+                    }
+                } catch (error) {
+                    // Network or EmailJS error
+                    console.error('EmailJS Error:', error);
+                    
+                    let errorMessage = 'Sorry, there was an error sending your message. ';
+                    
+                    if (EMAILJS_CONFIG.USER_ID === 'YOUR_PUBLIC_KEY_HERE') {
+                        errorMessage += 'Please configure EmailJS first. ';
+                    }
+                    
+                    errorMessage += `Please try again later or email directly to ${EMAILJS_CONFIG.RECIPIENT_EMAIL}`;
+                    
+                    this.showFormStatus('error', errorMessage);
+                } finally {
+                    // Reset button state
+                    this.submitBtn.disabled = false;
+                    this.btnText.textContent = 'Send Message';
+                    this.btnSpinner.style.display = 'none';
+                }
+            }
+            
+            validateFormClientSide(formData) {
+                const errors = [];
+                
+                // Name validation
+                if (!formData.name) {
+                    errors.push('Name is required');
+                } else if (formData.name.length < 2) {
+                    errors.push('Name must be at least 2 characters');
+                } else if (formData.name.length > 100) {
+                    errors.push('Name is too long (max 100 characters)');
+                }
+                
+                // Email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!formData.email) {
+                    errors.push('Email address is required');
+                } else if (!emailRegex.test(formData.email)) {
+                    errors.push('Please enter a valid email address');
+                }
+                
+                // Message validation
+                if (!formData.message) {
+                    errors.push('Message is required');
+                } else if (formData.message.length < 10) {
+                    errors.push('Message is too short (minimum 10 characters)');
+                } else if (formData.message.length > 2000) {
+                    errors.push('Message is too long (maximum 2000 characters)');
+                }
+                
+                return errors;
+            }
+            
+            showFormStatus(type, message) {
+                this.formStatus.innerHTML = message;
+                this.formStatus.className = `form-status ${type}`;
+                this.formStatus.style.display = 'block';
+                
+                // Scroll to status message
+                this.formStatus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+        
+        // ====== MAIN INITIALIZATION ======
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Portfolio Assistant
+            new PortfolioAssistant();
+            
+            // Initialize EmailJS Form Handler
+            new EmailJSFormHandler();
+            
+            // ====== EXISTING FUNCTIONALITY ======
+            
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (mainNav.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.nav-actions') && !event.target.closest('.main-nav')) {
+                    mainNav.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Sticky Header
+            const mainHeader = document.getElementById('mainHeader');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    mainHeader.classList.add('header-scrolled');
+                } else {
+                    mainHeader.classList.remove('header-scrolled');
+                }
+            });
+            
+            // Smooth Scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Close mobile menu if open
+                        if (mainNav.classList.contains('active')) {
+                            mainNav.classList.remove('active');
+                            const icon = mobileMenuBtn.querySelector('i');
+                            icon.classList.remove('fa-times');
+                            icon.classList.add('fa-bars');
+                        }
+                        
+                        // Update active nav link
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                        
+                        // Scroll to target
+                        const headerHeight = mainHeader.offsetHeight;
+                        const targetPosition = targetElement.offsetTop - headerHeight - 20;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Animate Progress Bars on scroll
+            const progressBars = document.querySelectorAll('.progress-fill');
+            
+            const animateProgressBars = () => {
+                progressBars.forEach(bar => {
+                    const rect = bar.getBoundingClientRect();
+                    const isVisible = (rect.top <= window.innerHeight * 0.85);
+                    
+                    if (isVisible && !bar.classList.contains('animated')) {
+                        const width = bar.getAttribute('data-width');
+                        bar.style.width = width + '%';
+                        bar.classList.add('animated');
+                    }
+                });
+            };
+            
+            // Initial check for progress bars
+            animateProgressBars();
+            
+            // Check on scroll
+            window.addEventListener('scroll', animateProgressBars);
+            
+            // Set active navigation link based on scroll position
+            const sections = document.querySelectorAll('section[id]');
+            
+            const setActiveNavLink = () => {
+                let scrollY = window.pageYOffset;
+                const headerHeight = mainHeader.offsetHeight;
+                
+                sections.forEach(section => {
+                    const sectionHeight = section.offsetHeight;
+                    const sectionTop = section.offsetTop - headerHeight - 100;
+                    const sectionId = section.getAttribute('id');
+                    const navLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+                    
+                    if (navLink) {
+                        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                            navLink.classList.add('active');
+                        } else {
+                            navLink.classList.remove('active');
+                        }
+                    }
+                });
+            };
+            
+            window.addEventListener('scroll', setActiveNavLink);
+            
+            // Card hover effects
+            const cards = document.querySelectorAll('.goal-card, .skill-category, .project-card, .education-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transition = 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                });
+            });
+            
+            // Handle window resize for responsive design
+            window.addEventListener('resize', function() {
+                // Close mobile menu on larger screens
+                if (window.innerWidth > 768) {
+                    const mainNav = document.getElementById('mainNav');
+                    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                    if (mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                        const icon = mobileMenuBtn.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
